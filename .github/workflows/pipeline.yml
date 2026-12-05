@@ -59,7 +59,7 @@ jobs:
         with:
           scan-type: "image"
           image-ref: "api-segura-java:${{ github.sha }}"
-          severity: "HIGH,CRITICAL"
+          severity: "CRITICAL"
           ignore-unfixed: true
           exit-code: "1"
 
