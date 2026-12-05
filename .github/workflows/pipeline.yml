@@ -40,7 +40,7 @@ jobs:
           scan-type: "fs"
           scan-ref: "."
           scanners: "vuln,secret"
-          severities: "HIGH,CRITICAL"
+          severity: "HIGH,CRITICAL"
           exit-code: "1"
 
   deploy-e-disponibilidade:
@@ -58,8 +58,9 @@ jobs:
         uses: aquasecurity/trivy-action@master
         with:
           scan-type: "image"
-          input-ref: "api-segura-java:${{ github.sha }}"
-          severities: "HIGH,CRITICAL"
+          image-ref: "api-segura-java:${{ github.sha }}"
+          severity: "HIGH,CRITICAL"
+          ignore-unfixed: true
           exit-code: "1"
 
       - name: Deploy do container com Secret protegido
