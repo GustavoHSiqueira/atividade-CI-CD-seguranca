@@ -2,7 +2,7 @@ FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /app
 COPY pom.xml .
 COPY src ./src
-RUN mvn clean package -DskipTests
+RUN mvn -B -e clean package -DskipTests || (sleep 5 && mvn -B -e clean package -DskipTests)
 
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
